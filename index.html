@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DAWA — AI-Powered Music Production Agent for FL Studio</title>
+  <meta name="description"
+    content="DAWA is an intelligent AI agent that lives inside FL Studio, helping producers compose, mix, master, and create faster than ever." />
+
+  <!-- Tailwind CSS + DaisyUI via CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.14/dist/full.min.css" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            dawa: {
+                base: '#1E1E2F',
+              purple: '#7C3AED',
+              pink: '#EC4899',
+              cyan: '#06B6D4',
+              orange: '#F97316',
+              lime: '#84CC16',
+            }
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-glow': 'pulseGlow 2s ease-in-out infinite',
+            'slide-up': 'slideUp 0.6s ease-out forwards',
+            'fade-in': 'fadeIn 0.8s ease-out forwards',
+            'waveform': 'waveform 1.2s ease-in-out infinite',
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="bg-base-100 font-sans text-base-content antialiased">
+
+  <!-- ============ NAVBAR ============ -->
+  <div class="navbar bg-base-100 backdrop-blur-xl sticky top-0 z-50 border-b border-base-content/5">
+    <div class="navbar-start">
+      <div class="dropdown">
+        <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" />
+          </svg>
+        </div>
+        <ul tabindex="0" class="menu menu-sm dropdown-content bg-base-200 rounded-box z-[1] mt-3 w-52 p-2 shadow-xl">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#demos">Demos</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <a href="#" class="btn btn-ghost text-xl font-black tracking-tight gap-1">
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-dawa-purple via-dawa-pink to-dawa-cyan">DAWA</span>
+        <span class="badge badge-sm bg-gradient-to-r from-dawa-orange to-dawa-pink text-white border-0 font-mono text-[10px]">AI</span>
+      </a>
+    </div>
+    <div class="navbar-center hidden lg:flex">
+      <ul class="menu menu-horizontal px-1 gap-1 font-medium">
+        <li><a href="#features" class="hover:text-dawa-purple transition-colors">Features</a></li>
+        <li><a href="#how-it-works" class="hover:text-dawa-purple transition-colors">How It Works</a></li>
+        <li><a href="#demos" class="hover:text-dawa-purple transition-colors">Demos</a></li>
+        <li><a href="#pricing" class="hover:text-dawa-purple transition-colors">Pricing</a></li>
+        <li><a href="#faq" class="hover:text-dawa-purple transition-colors">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="navbar-end gap-2">
+      <a href="#pricing" class="btn btn-primary btn-sm bg-gradient-to-r from-dawa-purple to-dawa-pink border-0 text-white hover:opacity-90">
+        Get Early Access
+      </a>
+    </div>
+  </div>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero-section relative min-h-[90vh] flex items-center overflow-hidden">
+    <!-- Animated background orbs -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+      <div class="orb orb-purple"></div>
+      <div class="orb orb-pink"></div>
+      <div class="orb orb-cyan"></div>
+    </div>
+
+    <div class="container mx-auto px-6 py-20 relative z-10">
+      <div class="max-w-4xl mx-auto text-center">
+        <!-- Badge -->
+        <div class="animate-fade-in opacity-0" style="animation-delay: 0.1s">
+          <div class="badge badge-lg bg-base-200 border-base-content/10 text-base-content/70 gap-2 px-4 py-3 mb-8 font-mono text-sm">
+            <span class="inline-block w-2 h-2 bg-dawa-lime rounded-full animate-pulse"></span>
+            Now in Private Beta
+          </div>
+        </div>
+
+        <!-- Headline -->
+        <h1 class="text-5xl md:text-7xl lg:text-8xl font-black leading-[0.9] tracking-tight mb-6 animate-slide-up opacity-0" style="animation-delay: 0.2s">
+          Your AI
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-dawa-purple via-dawa-pink to-dawa-cyan">
+            Co&#8209;Producer
+          </span>
+          <br />Inside FL Studio
+        </h1>
+
+        <!-- Subheadline -->
+        <p class="text-lg md:text-xl text-base-content/60 max-w-2xl mx-auto mb-10 animate-slide-up opacity-0" style="animation-delay: 0.4s">
+          DAWA is an intelligent agent that understands your creative intent — composing melodies,
+          designing sounds, mixing tracks, and mastering your beats, all inside your DAW.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center animate-slide-up opacity-0" style="animation-delay: 0.6s">
+          <a href="#pricing" class="btn btn-lg bg-gradient-to-r from-dawa-purple to-dawa-pink border-0 text-white shadow-lg shadow-dawa-purple/25 hover:shadow-dawa-purple/40 hover:scale-105 transition-all">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+            </svg>
+            Start Creating
+          </a>
+          <a href="#demos" class="btn btn-lg btn-outline border-base-content/20 hover:border-dawa-cyan hover:bg-dawa-cyan/10 hover:text-dawa-cyan">
+            Watch Demo
+          </a>
+        </div>
+
+        <!-- Waveform visualizer -->
+        <div class="flex items-end justify-center gap-[3px] mt-16 h-16 animate-fade-in opacity-0" style="animation-delay: 0.9s" aria-hidden="true">
+          <div class="waveform-bar" style="--i:0"></div>
+          <div class="waveform-bar" style="--i:1"></div>
+          <div class="waveform-bar" style="--i:2"></div>
+          <div class="waveform-bar" style="--i:3"></div>
+          <div class="waveform-bar" style="--i:4"></div>
+          <div class="waveform-bar" style="--i:5"></div>
+          <div class="waveform-bar" style="--i:6"></div>
+          <div class="waveform-bar" style="--i:7"></div>
+          <div class="waveform-bar" style="--i:8"></div>
+          <div class="waveform-bar" style="--i:9"></div>
+          <div class="waveform-bar" style="--i:10"></div>
+          <div class="waveform-bar" style="--i:11"></div>
+          <div class="waveform-bar" style="--i:12"></div>
+          <div class="waveform-bar" style="--i:13"></div>
+          <div class="waveform-bar" style="--i:14"></div>
+          <div class="waveform-bar" style="--i:15"></div>
+          <div class="waveform-bar" style="--i:16"></div>
+          <div class="waveform-bar" style="--i:17"></div>
+          <div class="waveform-bar" style="--i:18"></div>
+          <div class="waveform-bar" style="--i:19"></div>
+          <div class="waveform-bar" style="--i:20"></div>
+          <div class="waveform-bar" style="--i:21"></div>
+          <div class="waveform-bar" style="--i:22"></div>
+          <div class="waveform-bar" style="--i:23"></div>
+          <div class="waveform-bar" style="--i:24"></div>
+          <div class="waveform-bar" style="--i:25"></div>
+          <div class="waveform-bar" style="--i:26"></div>
+          <div class="waveform-bar" style="--i:27"></div>
+          <div class="waveform-bar" style="--i:28"></div>
+          <div class="waveform-bar" style="--i:29"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TRUSTED BY / SOCIAL PROOF ============ -->
+  <section class="py-12 border-y border-base-content/5">
+    <div class="container mx-auto px-6">
+      <p class="text-center text-sm font-medium text-base-content/40 uppercase tracking-widest mb-8">Trusted by producers worldwide</p>
+      <div class="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-40">
+        <span class="text-2xl font-black tracking-tight">SoundWave</span>
+        <span class="text-2xl font-black tracking-tight">BeatLab</span>
+        <span class="text-2xl font-black tracking-tight">LoopHaus</span>
+        <span class="text-2xl font-black tracking-tight">NovaTone</span>
+        <span class="text-2xl font-black tracking-tight">VoxGrid</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES ============ -->
+  <section id="features" class="py-24 md:py-32">
+    <div class="container mx-auto px-6">
+      <!-- Section header -->
+      <div class="text-center max-w-2xl mx-auto mb-20">
+        <div class="badge badge-outline text-dawa-purple border-dawa-purple/30 mb-4 font-mono text-xs">FEATURES</div>
+        <h2 class="text-4xl md:text-5xl font-black tracking-tight mb-4">
+          Everything You Need.<br />
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-dawa-purple to-dawa-cyan">Nothing You Don't.</span>
+        </h2>
+        <p class="text-base-content/60 text-lg">DAWA handles the technical heavy lifting so you can focus on what matters — making music that moves people.</p>
+      </div>
+
+      <!-- Feature cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Feature 1 -->
+        <div class="card bg-base-200/50 border border-base-content/5 hover:border-dawa-purple/30 transition-all duration-300 hover:-translate-y-1 group">
+          <div class="card-body">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-dawa-purple to-dawa-pink flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+              </svg>
+            </div>
+            <h3 class="card-title text-lg font-bold">AI Melody Generation</h3>
+            <p class="text-base-content/60 text-sm leading-relaxed">Describe a mood, genre, or hum a phrase — DAWA composes melodies that fit your vision and drops them straight into the Piano Roll.</p>
+          </div>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="card bg-base-200/50 border border-base-content/5 hover:border-dawa-cyan/30 transition-all duration-300 hover:-translate-y-1 group">
+          <div class="card-body">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-dawa-cyan to-dawa-lime flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10" />
+              </svg>
+            </div>
+            <h3 class="card-title text-lg font-bold">Intelligent Sound Design</h3>
+            <p class="text-base-content/60 text-sm leading-relaxed">Tweak synth parameters with natural language. Say "warmer pad with vinyl texture" and watch DAWA dial in the perfect patch.</p>
+          </div>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="card bg-base-200/50 border border-base-content/5 hover:border-dawa-orange/30 transition-all duration-300 hover:-translate-y-1 group">
+          <div class="card-body">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-dawa-orange to-dawa-pink flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+              </svg>
+            </div>
+            <h3 class="card-title text-lg font-bold">Auto Mix & Master</h3>
+            <p class="text-base-content/60 text-sm leading-relaxed">One-click intelligent mixing that balances levels, EQ, compression, and stereo image. Then master to streaming-ready loudness.</p>
+          </div>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="card bg-base-200/50 border border-base-content/5 hover:border-dawa-lime/30 transition-all duration-300 hover:-translate-y-1 group">
+          <div class="card-body">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-dawa-lime to-dawa-cyan flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+              </svg>
+            </div>
+            <h3 class="card-title text-lg font-bold">Natural Language Control</h3>
+            <p class="text-base-content/60 text-sm leading-relaxed">Chat with DAWA like a real collaborator. "Add some trap hi-hats to bar 9" or "Make the drop hit harder" — it just works.</p>
+          </div>
+        </div>
+
+        <!-- Feature 5 -->
+        <div class="card bg-base-200/50 border border-base-content/5 hover:border-dawa-pink/30 transition-all duration-300 hover:-translate-y-1 group">
+          <div class="card-body">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-dawa-pink to-dawa-purple flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <h3 class="card-title text-lg font-bold">Real-Time Suggestions</h3>
+            <p class="text-base-content/60 text-sm leading-relaxed">DAWA listens as you produce and offers contextual suggestions — chord progressions, drum patterns, arrangement ideas — on demand.</p>
+          </div>
+        </div>
+
+        <!-- Feature 6 -->
+        <div class="card bg-base-200/50 border border-base-content/5 hover:border-dawa-cyan/30 transition-all duration-300 hover:-translate-y-1 group">
+          <div class="card-body">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-dawa-cyan to-dawa-purple flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+              </svg>
+            </div>
+            <h3 class="card-title text-lg font-bold">Stem Separation & Sampling</h3>
+            <p class="text-base-content/60 text-sm leading-relaxed">Drop any audio file and DAWA isolates vocals, drums, bass, and instruments. Sample and flip tracks in seconds.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section id="how-it-works" class="py-24 md:py-32 bg-base-200/30">
+    <div class="container mx-auto px-6">
+      <div class="text-center max-w-2xl mx-auto mb-20">
+        <div class="badge badge-outline text-dawa-cyan border-dawa-cyan/30 mb-4 font-mono text-xs">HOW IT WORKS</div>
+        <h2 class="text-4xl md:text-5xl font-black tracking-tight mb-4">
+          Three Steps to
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-dawa-cyan to-dawa-lime">Supercharged</span>
+          Production
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+        <!-- Step 1 -->
+        <div class="text-center group">
+          <div class="relative mx-auto mb-6">
+            <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-dawa-purple to-dawa-pink flex items-center justify-center text-white text-3xl font-black group-hover:scale-110 transition-transform shadow-xl shadow-dawa-purple/20">
+              1
+            </div>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Install the Plugin</h3>
+          <p class="text-base-content/60 text-sm leading-relaxed">Download the DAWA plugin and drop it into your FL Studio plugin folder. One scan and you're ready to go.</p>
+        </div>
+
+        <!-- Connector -->
+        <div class="hidden md:flex items-start justify-center pt-10">
+          <div class="w-full border-t-2 border-dashed border-base-content/10 relative top-0"></div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="text-center group">
+          <div class="relative mx-auto mb-6">
+            <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-dawa-cyan to-dawa-lime flex items-center justify-center text-white text-3xl font-black group-hover:scale-110 transition-transform shadow-xl shadow-dawa-cyan/20">
+              2
+            </div>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Describe Your Vision</h3>
+          <p class="text-base-content/60 text-sm leading-relaxed">Open the DAWA panel and tell it what you want — a genre, a vibe, a reference track, or even just a feeling.</p>
+        </div>
+      </div>
+
+      <!-- Step 3 centered below -->
+      <div class="max-w-xs mx-auto text-center mt-8 group">
+        <div class="relative mx-auto mb-6">
+          <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-dawa-orange to-dawa-pink flex items-center justify-center text-white text-3xl font-black group-hover:scale-110 transition-transform shadow-xl shadow-dawa-orange/20">
+            3
+          </div>
+        </div>
+        <h3 class="text-xl font-bold mb-3">Create Together</h3>
+        <p class="text-base-content/60 text-sm leading-relaxed">DAWA generates ideas, you refine them. Iterate in real time with an AI that learns your style with every session.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SHOWCASE / DEMO MOCKUP ============ -->
+  <section id="demos" class="py-24 md:py-32">
+    <div class="container mx-auto px-6">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <div class="badge badge-outline text-dawa-pink border-dawa-pink/30 mb-4 font-mono text-xs">DEMO</div>
+        <h2 class="text-4xl md:text-5xl font-black tracking-tight mb-4">
+          See DAWA
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-dawa-pink to-dawa-orange">In Action</span>
+        </h2>
+        <p class="text-base-content/60 text-lg">Watch how producers use DAWA to transform ideas into polished tracks.</p>
+      </div>
+
+      <!-- DAW mockup -->
+      <div class="max-w-4xl mx-auto">
+        <div class="mockup-window bg-base-300 border border-base-content/10 shadow-2xl">
+          <div class="bg-base-200 p-6 md:p-10">
+            <!-- FL Studio mock interface -->
+            <div class="grid grid-cols-12 gap-3">
+              <!-- Transport bar -->
+              <div class="col-span-12 bg-base-300 rounded-lg p-3 flex items-center gap-4">
+                <div class="flex gap-2">
+                  <button class="btn btn-circle btn-sm btn-ghost">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8 7a1 1 0 00-1 1v4a1 1 0 002 0V8a1 1 0 00-1-1zm4 0a1 1 0 00-1 1v4a1 1 0 002 0V8a1 1 0 00-1-1z" clip-rule="evenodd" />
+                    </svg>
+                  </button>
+                  <button class="btn btn-circle btn-sm bg-dawa-lime text-base-300 border-0 hover:bg-dawa-lime/80">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+                    </svg>
+                  </button>
+                </div>
+                <div class="font-mono text-sm text-base-content/60">128 BPM</div>
+                <div class="flex-1 h-1 bg-base-content/10 rounded-full overflow-hidden">
+                  <div class="h-full w-2/3 bg-gradient-to-r from-dawa-purple to-dawa-pink rounded-full"></div>
+                </div>
+                <div class="font-mono text-sm text-base-content/60">3:42 / 4:16</div>
+              </div>
+
+              <!-- Channel rack area -->
+              <div class="col-span-4 bg-base-300 rounded-lg p-3 space-y-2">
+                <div class="text-xs font-mono text-base-content/40 mb-2">CHANNELS</div>
+                <div class="flex items-center gap-2">
+                  <div class="w-3 h-3 rounded-sm bg-dawa-purple"></div>
+                  <span class="text-xs font-mono truncate">Synth Lead</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <div class="w-3 h-3 rounded-sm bg-dawa-pink"></div>
+                  <span class="text-xs font-mono truncate">808 Bass</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <div class="w-3 h-3 rounded-sm bg-dawa-cyan"></div>
+                  <span class="text-xs font-mono truncate">Hi-Hat Pattern</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <div class="w-3 h-3 rounded-sm bg-dawa-orange"></div>
+                  <span class="text-xs font-mono truncate">Vocal Chop</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <div class="w-3 h-3 rounded-sm bg-dawa-lime"></div>
+                  <span class="text-xs font-mono truncate">Pad Layer</span>
+                </div>
+              </div>
+
+              <!-- Piano roll area -->
+              <div class="col-span-8 bg-base-300 rounded-lg p-3">
+                <div class="text-xs font-mono text-base-content/40 mb-2">PIANO ROLL — AI GENERATED</div>
+                <div class="grid grid-cols-16 gap-[2px] h-32">
+                  <!-- Generated notes visualization -->
+                  <div class="col-start-1 col-span-2 row-start-3 bg-dawa-purple/60 rounded-sm"></div>
+                  <div class="col-start-3 col-span-1 row-start-5 bg-dawa-purple/60 rounded-sm"></div>
+                  <div class="col-start-4 col-span-3 row-start-2 bg-dawa-purple/80 rounded-sm"></div>
+                  <div class="col-start-5 col-span-1 row-start-6 bg-dawa-purple/40 rounded-sm"></div>
+                  <div class="col-start-7 col-span-2 row-start-4 bg-dawa-pink/70 rounded-sm"></div>
+                  <div class="col-start-8 col-span-1 row-start-1 bg-dawa-pink/50 rounded-sm"></div>
+                  <div class="col-start-10 col-span-3 row-start-3 bg-dawa-pink/60 rounded-sm"></div>
+                  <div class="col-start-11 col-span-1 row-start-5 bg-dawa-cyan/70 rounded-sm"></div>
+                  <div class="col-start-13 col-span-2 row-start-2 bg-dawa-cyan/60 rounded-sm"></div>
+                  <div class="col-start-14 col-span-2 row-start-6 bg-dawa-cyan/50 rounded-sm"></div>
+                </div>
+              </div>
+
+              <!-- DAWA chat panel -->
+              <div class="col-span-12 bg-base-300 rounded-lg p-4">
+                <div class="flex items-center gap-2 mb-3">
+                  <div class="w-6 h-6 rounded-md bg-gradient-to-br from-dawa-purple to-dawa-pink flex items-center justify-center">
+                    <span class="text-white text-[10px] font-black">D</span>
+                  </div>
+                  <span class="text-xs font-mono text-base-content/40">DAWA AGENT</span>
+                  <div class="ml-auto badge badge-xs bg-dawa-lime/20 text-dawa-lime border-0">Active</div>
+                </div>
+                <div class="chat chat-start">
+                  <div class="chat-bubble chat-bubble-primary bg-gradient-to-r from-dawa-purple/20 to-dawa-pink/20 text-base-content text-sm border border-dawa-purple/20">
+                    Make the lead melody more emotional — something like a minor key progression with some tension before the drop.
+                  </div>
+                </div>
+                <div class="chat chat-end">
+                  <div class="chat-bubble bg-base-200 text-base-content text-sm border border-base-content/10">
+                    Done! I rewrote the lead in D minor with a suspended 4th resolving at bar 12. Added pitch automation for tension. Want me to also thicken it with a detuned layer?
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STATS ============ -->
+  <section class="py-20 bg-gradient-to-r from-dawa-purple/5 via-dawa-pink/5 to-dawa-cyan/5">
+    <div class="container mx-auto px-6">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto text-center">
+        <div>
+          <div class="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-dawa-purple to-dawa-pink">12K+</div>
+          <div class="text-sm text-base-content/50 mt-1 font-medium">Beta Users</div>
+        </div>
+        <div>
+          <div class="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-dawa-pink to-dawa-orange">500K</div>
+          <div class="text-sm text-base-content/50 mt-1 font-medium">Tracks Generated</div>
+        </div>
+        <div>
+          <div class="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-dawa-orange to-dawa-lime">98%</div>
+          <div class="text-sm text-base-content/50 mt-1 font-medium">Satisfaction Rate</div>
+        </div>
+        <div>
+          <div class="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-dawa-cyan to-dawa-purple">3×</div>
+          <div class="text-sm text-base-content/50 mt-1 font-medium">Faster Workflow</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section class="py-24 md:py-32">
+    <div class="container mx-auto px-6">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <div class="badge badge-outline text-dawa-orange border-dawa-orange/30 mb-4 font-mono text-xs">TESTIMONIALS</div>
+        <h2 class="text-4xl md:text-5xl font-black tracking-tight">
+          Producers
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-dawa-orange to-dawa-lime">Love</span> DAWA
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        <!-- Testimonial 1 -->
+        <div class="card bg-base-200/50 border border-base-content/5">
+          <div class="card-body">
+            <div class="flex gap-1 mb-3">
+              <span class="text-dawa-orange">★</span><span class="text-dawa-orange">★</span><span class="text-dawa-orange">★</span><span class="text-dawa-orange">★</span><span class="text-dawa-orange">★</span>
+            </div>
+            <p class="text-sm text-base-content/70 leading-relaxed mb-4">"DAWA changed my entire workflow. I used to spend hours on sound design — now I describe what I want and it's there in seconds. The mixing engine is insane too."</p>
+            <div class="flex items-center gap-3">
+              <div class="avatar placeholder">
+                <div class="bg-gradient-to-br from-dawa-purple to-dawa-pink text-white rounded-full w-10">
+                  <span class="text-sm font-bold">MK</span>
+                </div>
+              </div>
+              <div>
+                <div class="font-semibold text-sm">Marcus Klein</div>
+                <div class="text-xs text-base-content/40">Electronic Producer</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="card bg-base-200/50 border border-base-content/5">
+          <div class="card-body">
+            <div class="flex gap-1 mb-3">
+              <span class="text-dawa-orange">★</span><span class="text-dawa-orange">★</span><span class="text-dawa-orange">★</span><span class="text-dawa-orange">★</span><span class="text-dawa-orange">★</span>
+            </div>
+            <p class="text-sm text-base-content/70 leading-relaxed mb-4">"I was skeptical about AI in music, but DAWA feels like having a session musician who never gets tired. It suggests ideas I'd never think of, and the stem separation is chef's kiss."</p>
+            <div class="flex items-center gap-3">
+              <div class="avatar placeholder">
+                <div class="bg-gradient-to-br from-dawa-cyan to-dawa-lime text-white rounded-full w-10">
+                  <span class="text-sm font-bold">SJ</span>
+                </div>
+              </div>
+              <div>
+                <div class="font-semibold text-sm">Sofia Jimenez</div>
+                <div class="text-xs text-base-content/40">Hip-Hop Beatmaker</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="card bg-base-200/50 border border-base-content/5">
+          <div class="card-body">
+            <div class="flex gap-1 mb-3">
+              <span class="text-dawa-orange">★</span><span class="text-dawa-orange">★</span><span class="text-dawa-orange">★</span><span class="text-dawa-orange">★</span><span class="text-dawa-orange">★</span>
+            </div>
+            <p class="text-sm text-base-content/70 leading-relaxed mb-4">"The natural language control is a game changer. I literally told it 'make the chorus wider and add some sparkle' and it nailed it first try. This is the future of production."</p>
+            <div class="flex items-center gap-3">
+              <div class="avatar placeholder">
+                <div class="bg-gradient-to-br from-dawa-orange to-dawa-pink text-white rounded-full w-10">
+                  <span class="text-sm font-bold">DT</span>
+                </div>
+              </div>
+              <div>
+                <div class="font-semibold text-sm">Devin Tran</div>
+                <div class="text-xs text-base-content/40">Pop Songwriter</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRICING ============ -->
+  <section id="pricing" class="py-24 md:py-32 bg-base-200/30">
+    <div class="container mx-auto px-6">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <div class="badge badge-outline text-dawa-lime border-dawa-lime/30 mb-4 font-mono text-xs">PRICING</div>
+        <h2 class="text-4xl md:text-5xl font-black tracking-tight mb-4">
+          Simple, Transparent
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-dawa-lime to-dawa-cyan">Pricing</span>
+        </h2>
+        <p class="text-base-content/60 text-lg">Start free. Upgrade when you're ready to go full-send.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+
+        <!-- Free tier -->
+        <div class="card bg-base-100 border border-base-content/10 hover:border-base-content/20 transition-colors">
+          <div class="card-body">
+            <h3 class="font-bold text-lg">Starter</h3>
+            <p class="text-base-content/50 text-sm">Perfect for trying DAWA out.</p>
+            <div class="mt-4 mb-6">
+              <span class="text-4xl font-black">$0</span>
+              <span class="text-base-content/40 text-sm">/month</span>
+            </div>
+            <ul class="space-y-3 text-sm mb-6 flex-1">
+              <li class="flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-dawa-lime shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+                10 AI generations / month
+              </li>
+              <li class="flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-dawa-lime shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+                Basic melody & chord gen
+              </li>
+              <li class="flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-dawa-lime shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+                Community support
+              </li>
+            </ul>
+            <a href="#disclaimer" class="btn btn-outline btn-block">Get Started</a>
+          </div>
+        </div>
+
+        <!-- Pro tier (featured) -->
+        <div class="card bg-base-100 border-2 border-dawa-purple shadow-xl shadow-dawa-purple/10 relative">
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2">
+            <div class="badge bg-gradient-to-r from-dawa-purple to-dawa-pink text-white border-0 font-semibold">Most Popular</div>
+          </div>
+          <div class="card-body">
+            <h3 class="font-bold text-lg">Pro</h3>
+            <p class="text-base-content/50 text-sm">For serious producers.</p>
+            <div class="mt-4 mb-6">
+              <span class="text-4xl font-black">$19</span>
+              <span class="text-base-content/40 text-sm">/month</span>
+            </div>
+            <ul class="space-y-3 text-sm mb-6 flex-1">
+              <li class="flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-dawa-lime shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+                Unlimited generations
+              </li>
+              <li class="flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-dawa-lime shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+                Auto Mix & Master
+              </li>
+              <li class="flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-dawa-lime shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+                Stem separation
+              </li>
+              <li class="flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-dawa-lime shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+                Sound design engine
+              </li>
+              <li class="flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-dawa-lime shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+                Priority support
+              </li>
+            </ul>
+            <a href="#disclaimer" class="btn btn-block bg-gradient-to-r from-dawa-purple to-dawa-pink border-0 text-white hover:opacity-90">Upgrade to Pro</a>
+          </div>
+        </div>
+
+        <!-- Studio tier -->
+        <div class="card bg-base-100 border border-base-content/10 hover:border-base-content/20 transition-colors">
+          <div class="card-body">
+            <h3 class="font-bold text-lg">Studio</h3>
+            <p class="text-base-content/50 text-sm">For teams and power users.</p>
+            <div class="mt-4 mb-6">
+              <span class="text-4xl font-black">$49</span>
+              <span class="text-base-content/40 text-sm">/month</span>
+            </div>
+            <ul class="space-y-3 text-sm mb-6 flex-1">
+              <li class="flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-dawa-lime shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+                Everything in Pro
+              </li>
+              <li class="flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-dawa-lime shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+                5 team seats
+              </li>
+              <li class="flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-dawa-lime shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+                Custom model fine-tuning
+              </li>
+              <li class="flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-dawa-lime shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+                API access
+              </li>
+              <li class="flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-dawa-lime shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+                Dedicated support
+              </li>
+            </ul>
+            <a href="#disclaimer" class="btn btn-outline btn-block">Contact Sales</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section id="faq" class="py-24 md:py-32">
+    <div class="container mx-auto px-6">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <div class="badge badge-outline text-dawa-cyan border-dawa-cyan/30 mb-4 font-mono text-xs">FAQ</div>
+        <h2 class="text-4xl md:text-5xl font-black tracking-tight">
+          Got
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-dawa-cyan to-dawa-purple">Questions?</span>
+        </h2>
+      </div>
+
+      <div class="max-w-2xl mx-auto space-y-3">
+        <div class="collapse collapse-arrow bg-base-200/50 border border-base-content/5">
+          <input type="radio" name="faq-accordion" checked="checked" />
+          <div class="collapse-title font-semibold">What versions of FL Studio does DAWA support?</div>
+          <div class="collapse-content text-sm text-base-content/60">
+            <p>DAWA supports FL Studio 21 and above on both Windows and macOS (via Rosetta and native ARM). It runs as a VST3 plugin with a companion panel that docks into your FL Studio workspace.</p>
+          </div>
+        </div>
+
+        <div class="collapse collapse-arrow bg-base-200/50 border border-base-content/5">
+          <input type="radio" name="faq-accordion" />
+          <div class="collapse-title font-semibold">Does DAWA require an internet connection?</div>
+          <div class="collapse-content text-sm text-base-content/60">
+            <p>Core features like melody generation and mixing require a connection for cloud processing. However, we offer an offline mode for Pro and Studio users with a lighter local model for basic suggestions and sound design.</p>
+          </div>
+        </div>
+
+        <div class="collapse collapse-arrow bg-base-200/50 border border-base-content/5">
+          <input type="radio" name="faq-accordion" />
+          <div class="collapse-title font-semibold">Who owns the music I create with DAWA?</div>
+          <div class="collapse-content text-sm text-base-content/60">
+            <p>You do — 100%. Everything generated by DAWA in your session is yours. No royalties, no licensing restrictions, no strings attached. Your music, your rights.</p>
+          </div>
+        </div>
+
+        <div class="collapse collapse-arrow bg-base-200/50 border border-base-content/5">
+          <input type="radio" name="faq-accordion" />
+          <div class="collapse-title font-semibold">Can DAWA learn my personal production style?</div>
+          <div class="collapse-content text-sm text-base-content/60">
+            <p>Yes! On the Pro and Studio plans, DAWA builds a style profile by analyzing your past projects (with your permission). Over time, its suggestions become increasingly tailored to your sound.</p>
+          </div>
+        </div>
+
+        <div class="collapse collapse-arrow bg-base-200/50 border border-base-content/5">
+          <input type="radio" name="faq-accordion" />
+          <div class="collapse-title font-semibold">Is my project data private and secure?</div>
+          <div class="collapse-content text-sm text-base-content/60">
+            <p>Absolutely. Your audio and project data are encrypted end-to-end. We never use your music to train our models without explicit opt-in consent. Your creative work stays yours.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINAL CTA ============ -->
+  <section class="py-24 md:py-32 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-r from-dawa-purple/10 via-dawa-pink/10 to-dawa-cyan/10 pointer-events-none"></div>
+    <div class="container mx-auto px-6 relative z-10">
+      <div class="max-w-3xl mx-auto text-center">
+        <h2 class="text-4xl md:text-6xl font-black tracking-tight mb-6">
+          Ready to Make Music
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-dawa-purple via-dawa-pink to-dawa-orange">
+            Smarter?
+          </span>
+        </h2>
+        <p class="text-lg text-base-content/60 mb-10 max-w-xl mx-auto">
+          Join thousands of producers who are already creating with DAWA. Your next hit starts here.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="#pricing" class="btn btn-lg bg-gradient-to-r from-dawa-purple to-dawa-pink border-0 text-white shadow-lg shadow-dawa-purple/25 hover:shadow-dawa-purple/40 hover:scale-105 transition-all">
+            Get Early Access — It's Free
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer footer-center bg-base-200/50 border-t border-base-content/5 p-10">
+    <aside>
+      <div class="text-2xl font-black tracking-tight mb-2">
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-dawa-purple via-dawa-pink to-dawa-cyan">DAWA</span>
+      </div>
+      <p class="text-base-content/40 text-sm max-w-md">
+        The AI co-producer for FL Studio. Compose, design, mix, and master — all with the power of artificial intelligence.
+      </p>
+    </aside>
+    <nav>
+      <div class="grid grid-flow-col gap-6">
+        <a href="#" class="text-base-content/40 hover:text-dawa-purple transition-colors" aria-label="Twitter">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" class="fill-current">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+          </svg>
+        </a>
+        <a href="#" class="text-base-content/40 hover:text-dawa-pink transition-colors" aria-label="YouTube">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" class="fill-current">
+            <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"></path>
+          </svg>
+        </a>
+        <a href="#" class="text-base-content/40 hover:text-dawa-cyan transition-colors" aria-label="Discord">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" class="fill-current">
+            <path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561 19.9312 19.9312 0 005.9932 3.0294.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286 19.8975 19.8975 0 006.0023-3.0294.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286z"></path>
+          </svg>
+        </a>
+      </div>
+    </nav>
+    <aside>
+      <p class="text-base-content/30 text-xs transition-all duration-500" id="disclaimer">&copy; 2026 DAWA. No rights reserved. This is a fictional product for portfolio demonstration purposes.</p>
+    </aside>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
